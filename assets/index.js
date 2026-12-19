@@ -1,1 +1,1 @@
-window.blogPosts = [{"title": "test", "url": "post-post1797656522468-059bb4da.html", "work": "牯岭街少年杀人事件", "category": "影评", "date": "2026-12-19", "plain": "小四因为对世界认识的崩塌，冲动杀掉了喜欢的小明", "summary": "小四因为对世界认识的崩塌，冲动杀掉了喜欢的小明"}];
+window.blogPosts = [{"title": "test", "url": "post-post1797656522468-059bb4da.html", "work": "牯岭街少年杀人事件", "category": "影评", "date": "2026-12-19", "plain": "小四因为对世界认识的崩塌，冲动杀掉了喜欢的小明", "summary": "test1"}];
