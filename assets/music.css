@@ -1,0 +1,102 @@
+.jukebox {position:relative;z-index:8}
+.music-toggle,.music-head,.music-head button,.deck-label,.song,.song button,.levels {
+  display:flex;align-items:center
+}
+.music-toggle {font-size:14px;gap:9px;height:38px;padding:0 13px 0 7px;border-radius:24px;background:var(--soft);margin-right:7px}
+.music-toggle:hover,.music-toggle[aria-expanded=true] {box-shadow:inset 0 0 0 1px var(--orange)}
+.record {display:block;flex:none;width:25px;aspect-ratio:1;border-radius:50%;background:
+  radial-gradient(circle,#fff3df 0 6%,#eb7952 7% 30%,transparent 31%),
+  repeating-radial-gradient(circle,#21212380 0 1px,transparent 1px 3px),
+  conic-gradient(#202123,#626365,#17181b 34%,#202021 60%,#656465,#151618 90%);
+  border:1px solid #353332}
+#music-label {text-overflow:ellipsis;overflow:hidden;max-width:123px;white-space:nowrap}
+.levels {height:16px;gap:2px}
+.levels i {background:var(--orange);height:6px;width:2px;border-radius:4px}
+.levels i:nth-child(2) {height:14px;animation-delay:-.49s!important}
+.levels i:nth-child(3) {height:10px;animation-delay:-.32s!important}
+.levels i:nth-child(4) {height:5px;animation-delay:-.18s!important}
+@media(prefers-reduced-motion:no-preference) {
+  .streaming .record {animation:vinyl 6s linear infinite}
+  .streaming .levels i {animation:level .7s ease-in-out alternate infinite}
+  @keyframes vinyl {to {transform:rotate(360deg)}}
+  @keyframes level {from {height:4px}to {height:16px}}
+}
+#music {position:absolute;top:calc(100% + 14px);right:-100px;width:min(408px,94vw);padding:18px;
+  background:var(--panel);border:1px solid var(--line);border-radius:19px;box-shadow:0 18px 62px #28190726,0 2px 8px #291b1008;
+  max-height:calc(100dvh - 105px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;font-size:14px}
+#music .circle {width:31px;height:31px;justify-content:center}
+.music-head {gap:14px}
+.music-head h2 {margin-right:auto;letter-spacing:.04em;font:700 21px var(--serif)}
+.music-head .import {font-size:13px;color:var(--paper);background:var(--ink);gap:4px;padding:6px 13px 6px 10px;border-radius:20px}
+.music-head .import:hover {background:var(--accent)}
+#music button:disabled {opacity:.4;cursor:default}
+#music-empty {margin-top:16px;padding:25px 16px 22px;border-radius:13px;text-align:center;background:var(--soft)}
+#music-empty p {font-size:13px;color:var(--muted);margin-top:5px;text-wrap:balance}
+.sleeve {position:relative;width:111px;height:76px;margin:0 auto 16px}
+.sleeve .record {position:absolute;right:0;top:2px;width:72px}
+.sleeve img {position:absolute;background:#ed986e;border-radius:4px;width:76px;height:76px;padding:11px;
+  box-shadow:3px 3px 6px #28190738;transform:rotate(-5deg)}
+#deck {padding:10px 12px;border-radius:14px;background:var(--soft);margin:14px 0 0}
+.deck-label {gap:1px}
+.deck-label .record {width:36px;margin-right:9px}
+.deck-label>div {flex:1;min-width:0}
+#stop-track span {height:10px;width:10px;background:currentColor;border-radius:2px}
+#deck button:enabled:hover {background:var(--panel)}
+#music b,#music small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.65}
+#music b {font-size:14px;font-weight:600}
+#music small,#music-info {font-size:12px;color:var(--muted)}
+#music-audio {width:100%;display:block;height:40px;margin-top:8px}
+#music-warning {font-size:13px;color:var(--accent);margin-top:8px}
+#music-warning:empty,#music-info:empty,#songs:empty {display:none}
+#music-info {margin:12px 2px 0;overflow-wrap:anywhere}
+#play-modes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:14px;
+  border-radius:12px;background:var(--soft);padding:3px;color:var(--muted);font-size:13px}
+#play-modes label {position:relative;min-width:0}
+#play-modes input {position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
+#play-modes span {display:flex;align-items:center;justify-content:center;gap:5px;min-height:37px;border-radius:9px}
+#play-modes label:hover span {color:var(--ink)}
+#play-modes :checked+span {background:var(--panel);color:var(--accent);font-weight:600;box-shadow:0 1px 4px #20110818}
+#play-modes :focus-visible+span {outline:2px solid var(--orange);outline-offset:1px}
+#songs {margin-top:12px;max-height:min(286px,36dvh);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.song {border-radius:10px;padding:0 4px;gap:6px}
+.song:has(button:hover),.song.active {background:var(--soft)}
+.song-select {flex:1;text-align:left;gap:10px;padding:10px 4px;min-width:0}
+.song-select b {flex:1}
+.song-select small {flex:none;letter-spacing:.04em}
+.song-select:focus-visible {outline-offset:-2px;border-radius:10px}
+.song-remove {color:var(--muted)}
+.song-remove:hover {background:var(--panel)}
+.song.active b,.song-select:hover b,.song-remove:hover {color:var(--accent)}
+.song-play {display:grid;flex:none;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--accent)}
+.song-play::before {content:"";margin-left:2px;border-left:9px solid currentColor;border-block:6px solid transparent}
+.playing .song-play::before {margin:0;box-sizing:content-box;border:0;border-inline:3px solid currentColor;width:4px;height:11px}
+@media(max-width:970px) {
+  .site-head {gap:28px}
+  .site-head nav {gap:26px}
+  #music-label {max-width:72px}
+}
+@media(max-width:800px){
+  #music-label,.levels {display:none}
+  .music-toggle {margin:0;width:36px;justify-content:center;padding:0;background:none}
+  .record {width:23px}
+  #music {right:-120px}
+}
+@media(max-width:650px){
+  .jukebox {position:static}
+  .site-head {position:relative;z-index:5;gap:11px}
+  .site-head nav {gap:clamp(10px,4vw,18px)}
+  #music {width:100%;right:0;top:100%;max-height:calc(100dvh - 88px);padding:14px 13px 12px}
+  #music .circle {width:28px}
+  #deck {padding:9px 7px}
+  .deck-label .record {width:26px}
+}
+@media(max-width:445px) {
+  #play-modes span {flex-direction:column;gap:3px;min-height:54px;font-size:12px}
+}
+@media(max-width:370px) {
+  .site-head .logo img {width:35px}
+  .site-head nav {gap:9px}
+  .site-head nav a {font-size:14px}
+  .site-head .tools .music-toggle {width:30px}
+  #music .deck-label .record {display:none}
+}

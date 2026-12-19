@@ -319,6 +319,7 @@
   const isPost = url => url.pathname.startsWith(root.pathname) && /^post-[^/]+\.html$/.test(url.pathname.slice(root.pathname.length));
   let active = new URL(location.href), view, navigation = 0, staleIndex = false, writerScript;
   let backToList = !!history.state?.fromIndex;
+  document.addEventListener('blog:changed', () => { staleIndex = true; });
 
   function loadScript(path) {
     return new Promise((resolve, reject) => {
@@ -350,7 +351,7 @@
     else manager?.removeAttribute('aria-current');
     all('[data-route]').forEach(a => a.removeAttribute('aria-current'));
     if (writing) {
-      view = window.mountWriter({navigate, updateURL, indexChanged: () => { staleIndex = true; }});
+      view = window.mountWriter({navigate, updateURL, indexChanged: () => document.dispatchEvent(new Event('blog:changed'))});
     } else if (kind === 'manage') {
       view = window.mountArticleManager();
     } else if (kind === 'post') {
