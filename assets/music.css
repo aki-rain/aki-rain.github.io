@@ -25,8 +25,7 @@
   background:var(--panel);border:1px solid var(--line);border-radius:19px;box-shadow:0 18px 62px #28190726,0 2px 8px #291b1008;
   max-height:calc(100dvh - 105px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;font-size:14px}
 #music .circle {width:31px;height:31px;justify-content:center}
-.music-head {gap:14px}
-.music-head h2 {margin-right:auto;letter-spacing:.04em;font:700 21px var(--serif)}
+.music-head {justify-content:flex-end;gap:10px}
 .music-head .import {font-size:13px;color:var(--paper);background:var(--ink);gap:4px;padding:6px 13px 6px 10px;border-radius:20px}
 .music-head .import:hover {background:var(--accent)}
 #music button:disabled {opacity:.4;cursor:default}
@@ -36,7 +35,7 @@
 .sleeve .record {position:absolute;right:0;top:2px;width:72px}
 .sleeve img {position:absolute;background:#ed986e;border-radius:4px;width:76px;height:76px;padding:11px;
   box-shadow:3px 3px 6px #28190738;transform:rotate(-5deg)}
-#deck {padding:10px 12px;border-radius:14px;background:var(--soft);margin:14px 0 0}
+#deck {padding:10px 12px;border-radius:14px;background:var(--soft);margin:8px 0 0}
 .deck-label {gap:1px}
 .deck-label .record {width:36px;margin-right:9px}
 .deck-label>div {flex:1;min-width:0}
