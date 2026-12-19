@@ -1,0 +1,35 @@
+#personal {display:flex;align-items:center;gap:5px;min-width:0}
+#personal .logo {margin:0;min-width:0;gap:11px}
+#personal .portrait {object-fit:cover;border-radius:50%;width:44px;height:44px;flex:none;filter:none;background:var(--soft)}
+.identity-title {min-width:0;max-width:clamp(135px,18vw,238px);display:grid;gap:3px}
+.identity-title strong,.identity-title small {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.identity-title strong {font:700 19px/1.25 var(--serif)}
+.identity-title small {color:var(--muted);font:400 13px/1.4 "Microsoft YaHei",sans-serif}
+.identity-title :empty,.identity-title:not(:has(:not(:empty))) {display:none}
+#personal .edit-profile {width:29px;height:29px;color:var(--muted)}
+#personal .edit-profile:hover {color:var(--accent)}
+@media(max-width:900px) {
+  #personal .logo {gap:8px}
+  #personal .portrait {width:38px;height:38px}
+  .identity-title strong {font-size:17px}
+}
+@media(max-width:650px) {
+  #personal {gap:0;flex:1}
+  #personal .portrait {width:34px;height:34px}
+  #personal .edit-profile {width:25px}
+  .identity-title {max-width:32vw}
+  .identity-title strong {font-size:15px}
+  .identity-title small {font-size:11px}
+  .site-head.wrap {column-gap:10px}
+}
+@media(max-width:390px) {
+  #personal .portrait {height:30px;width:30px}
+  #personal .logo {gap:5px}
+  .site-head.wrap {column-gap:6px}
+  .site-head.wrap nav {gap:9px}
+  .site-head.wrap .tools > button,.site-head.wrap .tools .music-toggle {width:30px}
+  .site-head.wrap .write-link {margin-right:0;padding:6px}
+  .identity-title small {display:none}
+  .identity-title strong {font-size:14px}
+  #personal .edit-profile {width:21px}
+}
